@@ -21,7 +21,7 @@ spec:
       # IMPORTANT: Replace <your-worker-node-name> with actual node name
       # Get it using: kubectl get nodes
       nodeSelector:
-        kubernetes.io/hostname: <your-worker-node-name>
+        kubernetes.io/hostname: k8s-worker
       containers:
       - name: postgres
         image: postgres:16-alpine
