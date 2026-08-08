@@ -1,0 +1,57 @@
+# ==========================================
+# 5. FRONTEND DEPLOYMENT & SERVICE
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incident-frontend-deployment
+  labels:
+    app: incident-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: incident-frontend
+  template:
+    metadata:
+      labels:
+        app: incident-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: skaikobad/incident-management-frontend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000  # Frontend serves on port 3000
+        env:
+        # IMPORTANT: Your frontend image might need a different env variable name
+        # Check your Dockerfile or frontend config for the correct name
+        - name: VITE_BACKEND_URL
+          value: "http://incident-backend-service:5000"
+        # Alternative common names (uncomment if needed):
+        # - name: REACT_APP_BACKEND_URL
+        #   value: "http://incident-backend-service:5000"
+        # - name: NEXT_PUBLIC_API_URL
+        #   value: "http://incident-backend-service:5000"
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 5
+          timeoutSeconds: 3
+---
