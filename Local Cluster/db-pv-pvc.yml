@@ -1,5 +1,5 @@
 # ==========================================
-# 2. DATABASE PERSISTENT VOLUME & CLAIM
+# DATABASE PERSISTENT VOLUME & CLAIM
 # ==========================================
 apiVersion: v1
 kind: PersistentVolume
@@ -19,6 +19,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: postgres-pvc
+  namespace: incident
   labels:
     app: incident-database
 spec:

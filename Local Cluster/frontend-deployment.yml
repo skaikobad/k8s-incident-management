@@ -1,10 +1,11 @@
 # ==========================================
-# 5. FRONTEND DEPLOYMENT & SERVICE
+# FRONTEND DEPLOYMENT & SERVICE
 # ==========================================
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: incident-frontend-deployment
+  namespace: incident
   labels:
     app: incident-frontend
 spec:

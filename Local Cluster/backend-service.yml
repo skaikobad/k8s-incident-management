@@ -1,10 +1,11 @@
 # ==========================================
-# 4. BACKEND SERVICE
+# BACKEND SERVICE
 # ==========================================
 apiVersion: v1
 kind: Service
 metadata:
   name: incident-backend-service
+  namespace: incident
   labels:
     app: incident-backend
 spec:
