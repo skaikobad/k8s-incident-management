@@ -1,0 +1,85 @@
+# ==========================================
+# DATABASE DEPLOYMENT
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incident-database-deployment
+  namespace: incident
+  labels:
+    app: incident-database
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: incident-database
+  template:
+    metadata:
+      labels:
+        app: incident-database
+    spec:
+      # Either remove this entirely (EKS will schedule automatically)
+      # OR use EKS-specific node labels:
+
+      nodeSelector:
+        # Option 1: Use instance type
+        # node.kubernetes.io/instance-type: t3.medium
+        # Option 2: Use node group name (if you have specific node groups)
+        eks.amazonaws.com/nodegroup: <your-node-group-name>
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: "incidentdb"
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: username
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: password
+        volumeMounts:
+        - name: postgres-storage
+          mountPath: /var/lib/postgresql/data
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - incident_user
+            - -d
+            - incidentdb
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - incident_user
+            - -d
+            - incidentdb
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+      volumes:
+      - name: postgres-storage
+        persistentVolumeClaim:
+          claimName: postgres-pvc
+
+---

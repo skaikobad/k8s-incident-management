@@ -1,0 +1,19 @@
+# ==========================================
+# DATABASE SERVICE
+# ==========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: incident-database-service
+  namespace: incident
+  labels:
+    app: incident-database
+spec:
+  type: ClusterIP
+  selector:
+    app: incident-database
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
+---

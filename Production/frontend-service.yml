@@ -1,0 +1,19 @@
+# ==========================================
+# FRONTEND SERVICE
+# ==========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: incident-frontend-service
+  namespace: incident
+  labels:
+    app: incident-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: incident-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+---

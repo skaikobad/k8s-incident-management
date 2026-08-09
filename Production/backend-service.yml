@@ -1,0 +1,19 @@
+# ==========================================
+# BACKEND SERVICE
+# ==========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: incident-backend-service
+  namespace: incident
+  labels:
+    app: incident-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: incident-backend
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+---
